@@ -10,8 +10,8 @@
 
 [![Release](https://img.shields.io/github/v/release/DesmondYh/session-bridge?include_prereleases&style=flat-square&color=111111&label=Release)](https://github.com/DesmondYh/session-bridge/releases)
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows-111111?style=flat-square)](https://github.com/DesmondYh/session-bridge/releases)
-[![Clients](https://img.shields.io/badge/Clients-Codex%20%C2%B7%20Claude%20Code%20%C2%B7%20Antigravity%20%C2%B7%20ChatGPT-262626?style=flat-square)](#客户端兼容矩阵)
-[![Downloads](https://img.shields.io/github/downloads/DesmondYh/session-bridge/total?style=flat-square&color=374151&label=Downloads)](https://github.com/DesmondYh/session-bridge/releases/latest)
+[![Clients](https://img.shields.io/badge/Clients-Codex%20%C2%B7%20Claude%20Code%20%C2%B7%20Antigravity%20%C2%B7%20DeepSeek%20Harness-262626?style=flat-square)](#客户端兼容矩阵)
+[![Downloads](https://img.shields.io/github/downloads/DesmondYh/session-bridge/total?style=flat-square&color=374151&label=Downloads)](https://github.com/DesmondYh/session-bridge/releases)
 [![Local First](https://img.shields.io/badge/Privacy-100%25%20Local--First-1f2937?style=flat-square)](#数据与隐私)
 
 [下载安装](#下载安装) · [核心特性](#核心特性) · [快速开始](#快速开始) · [兼容矩阵](#客户端兼容矩阵) · [数据与隐私](#数据与隐私) · [常见问题](#常见问题)
@@ -20,7 +20,7 @@
 
 <img src="assets/app-preview.png" alt="Session Bridge macOS 应用主界面预览" width="920" />
 
-<sub>macOS 桌面端主界面预览（1.4.0 实机界面；1.4.1 起顶部按钮统一命名为「同步全部」）</sub>
+<sub>macOS 实机截图 · 3840 × 2160 · 示例会话</sub>
 
 </div>
 
@@ -28,7 +28,7 @@
 
 ## 为什么需要 Session Bridge？
 
-日常开发常在 **Codex**、**Claude Code**、**Antigravity** 和 **ChatGPT** 之间切换，但各客户端的会话记录相互隔离，换工具往往意味着重新整理背景、复制长对话或丢失上下文。
+日常开发常在 **Codex**、**Claude Code**、**Antigravity**、**DeepSeek Harness** 和 **ChatGPT** 之间切换，但各客户端的会话记录相互隔离，换工具往往意味着重新整理背景、复制长对话或丢失上下文。
 
 **Session Bridge（会话同步）** 在本机建立统一的轻量索引库，把多个 AI 客户端的文字对话直接打通：
 - **随时切换工具**：在 Codex 聊到一半的任务，导入 Antigravity 或 Claude Code 后直接从侧栏继续。
@@ -43,7 +43,7 @@
   <tr>
     <td width="50%" valign="top">
       <h3>🔄 一键同步全部</h3>
-      <p>点击顶部「同步全部」，一次性合并 Codex、Claude Code 与 Antigravity 的本机可读历史。已有对应会话时自动增量补齐缺失的文字问答，无需开启后台即可按需执行。</p>
+      <p>点击顶部「同步全部」，一次性合并 Codex、Claude Code、Antigravity 与已安装的 DeepSeek Harness 的本机可读历史。已有对应会话时自动增量补齐缺失的文字问答，无需开启后台即可按需执行。</p>
     </td>
     <td width="50%" valign="top">
       <h3>🎯 精细选中导入</h3>
@@ -78,15 +78,15 @@
 
 安装包已内置完整运行环境，开箱即用；需要同步的目标 AI 客户端请提前在本机安装。
 
-| 平台 | 最新版本 (`v1.4.1`) | 系统要求 | 安装方式 |
+| 平台 | 最新版本 (`v1.5.0`) | 系统要求 | 安装方式 |
 | :--- | :--- | :--- | :--- |
-| **macOS** | [**下载 macOS Universal DMG**](https://github.com/DesmondYh/session-bridge/releases/download/v1.4.1/SessionBridge-1.4.1-macOS-universal.dmg) | macOS 14.0+（Apple Silicon / Intel） | 打开 DMG，拖入「应用程序」 |
-| **Windows** | [**下载 Windows x64 Setup.exe**](https://github.com/DesmondYh/session-bridge/releases/download/v1.4.1/SessionBridge-1.4.1-Windows-x64-Setup.exe) | Windows 10 22H2 / Windows 11（x64） | 运行安装程序，从开始菜单启动 |
+| **macOS** | [**下载 macOS Universal DMG**](https://github.com/DesmondYh/session-bridge/releases/download/v1.5.0/SessionBridge-1.5.0-macOS-universal.dmg) | macOS 14.0+（Apple Silicon / Intel） | 打开 DMG，拖入「应用程序」 |
+| **Windows** | [**下载 Windows x64 Setup.exe**](https://github.com/DesmondYh/session-bridge/releases/download/v1.5.0/SessionBridge-1.5.0-Windows-x64-Setup.exe) | Windows 10 22H2 / Windows 11（x64） | 运行安装程序，从开始菜单启动 |
 
 > [!NOTE]
 > **预览版签名与校验说明**
 > - 可在 [GitHub Releases](https://github.com/DesmondYh/session-bridge/releases) 查看完整更新说明与 `SHA256SUMS.txt` 校验文件。
-> - `v1.4.1` 为公开预览版：macOS 应用使用临时签名（尚未经过 Apple 公证），Windows 安装包尚无发布者签名，首次打开时系统可能提示未知开发者（参见 [Apple 公证说明](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) 与 [Microsoft SmartScreen 说明](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)）。
+> - `v1.5.0` 为公开预览版：macOS 应用使用临时签名（尚未经过 Apple 公证），Windows 安装包尚无发布者签名，首次打开时系统可能提示未知开发者（参见 [Apple 公证说明](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) 与 [Microsoft SmartScreen 说明](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)）。
 > - Windows 安装包建议在当前本机账户下安装，以便读写当前用户的客户端会话目录。
 
 ---
@@ -98,11 +98,12 @@ flowchart LR
     A["Codex"] <--> L[("本地统一资料库<br/>Session Bridge")]
     B["Claude Code"] <--> L
     C["Antigravity"] <--> L
+    E["DeepSeek Harness"] <--> L
     D["ChatGPT 官方导出<br/>ZIP / JSON"] --> L
 ```
 
 1. **刷新列表**：启动「会话同步」，自动载入本机已归档的会话记录。
-2. **全量补齐**：点击顶部 **「同步全部」**，一次将 Codex、Claude Code 和 Antigravity 现有本地会话互相补齐。
+2. **全量补齐**：点击顶部 **「同步全部」**，补齐已安装和兼容的 Codex、Claude Code、Antigravity 和 DeepSeek Harness 本地会话。
 3. **按需迁移**：若只想迁移指定对话，在列表中勾选目标会话，选择目标客户端后点击 **「导入」**。
 4. **持续同步**：需要长期自动跟进新对话与追加问答时，打开左下角 **「后台双向同步」** 开关即可；关闭主窗口后同步仍会在后台继续。
 
@@ -110,7 +111,7 @@ flowchart LR
 
 | 操作 | 适用场景 | 行为说明 |
 | :--- | :--- | :--- |
-| **同步全部** | 首次整理或手动补齐全部历史 | 单次扫描三个兼容客户端的全部可读历史，对已关联会话补齐缺失文字问答 |
+| **同步全部** | 首次整理或手动补齐全部历史 | 单次扫描已安装的兼容客户端的全部可读历史，对已关联会话补齐缺失文字问答 |
 | **选中导入** | 只想把某几条对话带去另一个工具 | 指定来源、目标与勾选条目，精准导入 |
 | **后台双向同步** | 多工具并行开发、无缝切换 | 后台持续监听新增会话与新问答，各端保持各自原生会话 ID |
 | **重复导入** | 会话已导入过、需要补同步新内容 | 自动复用既有映射记录，保留后续消息而不产生重复条目 |
@@ -125,6 +126,7 @@ flowchart LR
 | **Codex** | ✅ 双向后台同步 | ✅ 双向同步 | macOS 手动导入到 Codex 时支持打开接手草稿；Windows 需能从本机启动 Codex CLI |
 | **Claude Code** | ✅ 本地项目双向同步 | ✅ 本地项目双向同步 | 直接读写本机项目会话记录 |
 | **Antigravity** | ✅ 侧栏导入 & 双向同步 | ✅ 侧栏导入 & 双向同步 | 已在 `2.36.0`（macOS Apple Silicon / Windows x64）验证；向已有会话追加消息需等待 Antigravity 完全退出 |
+| **DeepSeek Harness** | 本地会话导入与双向同步 | 本地会话导入与双向同步 | 写入需要第 4 版会话存储。官方客户端 `0.2.2-rc.5` 已通过会话恢复测试。 |
 | **ChatGPT** | 📥 文件手动导入 | 📥 文件手动导入 | 支持官方账户导出的 ZIP 与 JSON 文件 |
 
 > [!IMPORTANT]
@@ -148,9 +150,16 @@ flowchart LR
 ## 常见问题
 
 <details>
+<summary><strong>怎样在 DeepSeek Harness 里打开导入的会话？</strong></summary>
+
+先让 DeepSeek Harness 保存一条本机会话，应用即可识别第 4 版会话存储。导入后在 Harness 的项目会话列表里打开对应条目。未关联工作区的会话可在未分组列表里找到，列表没有更新时可刷新。原会话被 Harness 占用时，关闭该会话后即可写回。应用默认读取 `~/.dsh`，也支持本机的 `DSH_HOME`。 [DeepSeek Harness 官方仓库](https://github.com/deepseek-ai/deepseek-harness)
+
+</details>
+
+<details>
 <summary><strong>macOS 提示“无法验证开发者”或应用已损坏怎么办？</strong></summary>
 
-由于 `v1.4.1` 为临时签名预览版、尚未公证，首次启动时可在「访达 → 应用程序」中右键点击「会话同步」选择「打开」，或在「系统设置 → 隐私与安全性」中点击「仍要打开」。
+由于 `v1.5.0` 为临时签名预览版、尚未公证，首次启动时可在「访达 → 应用程序」中右键点击「会话同步」选择「打开」，或在「系统设置 → 隐私与安全性」中点击「仍要打开」。
 
 </details>
 
@@ -171,7 +180,7 @@ macOS 可能会限制后台进程访问外置卷。若状态栏提示权限受�
 <details>
 <summary><strong>支持跨电脑（例如 macOS 与 Windows 之间）云同步吗？</strong></summary>
 
-当前 `v1.4.1` 专注于**同一台电脑内**多个 AI 客户端之间的本地会话同步，暂不包含跨设备云同步服务。
+当前 `v1.5.0` 专注于**同一台电脑内**多个 AI 客户端之间的本地会话同步，暂不包含跨设备云同步服务。
 
 </details>
 
