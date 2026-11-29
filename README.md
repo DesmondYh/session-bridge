@@ -33,7 +33,7 @@
 **Session Bridge（会话同步）** 在本机建立统一的轻量索引库，把多个 AI 客户端的文字对话直接打通：
 - **随时切换工具**：在 Codex 聊到一半的任务，导入 Antigravity 或 Claude Code 后直接从侧栏继续。
 - **不中断既有习惯**：各客户端继续使用自己的原生目录与原生会话 ID，不绑架工作流。
-- **统一续聊**：在 macOS 1.6.0 中，可在同一个窗口切换 Codex 和 Antigravity，直接发下一条消息。应用会自动带上相关历史。
+- **统一续聊**。1.6.0 的 macOS 和 Windows 版都可以在同一个窗口切换 Codex 和 Antigravity，直接发下一条消息。应用会自动带上相关历史。
 
 ---
 
@@ -81,7 +81,7 @@
 | 平台 | 最新公开下载 | 系统要求 | 安装方式 |
 | :--- | :--- | :--- | :--- |
 | **macOS 1.6.0** | [**下载 macOS Universal DMG**](https://github.com/DesmondYh/session-bridge/releases/download/v1.6.0/SessionBridge-1.6.0-macOS-universal.dmg) | macOS 14.0+（Apple Silicon / Intel） | 打开 DMG，拖入「应用程序」 |
-| **Windows 1.5.0** | [**下载 Windows x64 Setup.exe**](https://github.com/DesmondYh/session-bridge/releases/download/v1.5.0/SessionBridge-1.5.0-Windows-x64-Setup.exe) | Windows 10 22H2 / Windows 11（x64） | 运行安装程序，从开始菜单启动 |
+| **Windows 1.6.0** | [**下载 Windows x64 Setup.exe**](https://github.com/DesmondYh/session-bridge/releases/download/v1.6.0/SessionBridge-1.6.0-Windows-x64-Setup.exe) | Windows 10 22H2 / Windows 11（x64） | 运行安装程序，从开始菜单启动 |
 
 > [!NOTE]
 > **预览版签名与校验说明**
@@ -105,7 +105,7 @@ flowchart LR
 1. **刷新列表**：启动「会话同步」，自动载入本机已归档的会话记录。
 2. **全量补齐**。macOS 选顶部「更多操作 → 同步全部客户端」，Windows 点「同步全部」。
 3. **按需迁移**。macOS 可在会话详情导入单条会话，也可勾选多条后点「批量导入」。Windows 从「导入」选择来源和目标。
-4. **统一续聊**。macOS 选中一条 Codex 或 Antigravity 会话，点「统一续聊」，选择 Agent 后发送下一条消息。本机需要可用且已登录的 Codex 和 Antigravity CLI（`agy`）。
+4. **统一续聊**。选中一条 Codex 或 Antigravity 会话，点「统一续聊」，选择 Agent 后发送下一条消息。本机需要可用且已登录的 Codex 和 Antigravity CLI（`agy`）。
 
 ### 操作模式一览
 
@@ -116,7 +116,7 @@ flowchart LR
 | **后台双向同步** | 多工具并行开发、无缝切换 | 后台持续监听新增会话与新问答，各端保持各自原生会话 ID |
 | **重复导入** | 会话已导入过、需要补同步新内容 | 自动复用既有映射记录，保留后续消息而不产生重复条目 |
 | **ChatGPT 导入** | 迁移网页端历史对话 | 选择官方导出 ZIP 或 `conversations.json` 文件手动归档 |
-| **统一续聊（macOS）** | 在同一个会话里切换 Codex 和 Antigravity | 自动把交接所需的文字历史随下一条问题发送给所选 Agent |
+| **统一续聊** | 在同一个会话里切换 Codex 和 Antigravity | 自动把交接所需的文字历史随下一条问题发送给所选 Agent |
 
 ---
 
