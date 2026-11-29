@@ -12,7 +12,7 @@
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows-111111?style=flat-square)](https://github.com/DesmondYh/session-bridge/releases)
 [![Clients](https://img.shields.io/badge/Clients-Codex%20%C2%B7%20Claude%20Code%20%C2%B7%20Antigravity%20%C2%B7%20DeepSeek%20Harness-262626?style=flat-square)](#客户端兼容矩阵)
 [![Downloads](https://img.shields.io/github/downloads/DesmondYh/session-bridge/total?style=flat-square&color=374151&label=Downloads)](https://github.com/DesmondYh/session-bridge/releases)
-[![Local First](https://img.shields.io/badge/Privacy-100%25%20Local--First-1f2937?style=flat-square)](#数据与隐私)
+[![Local Storage](https://img.shields.io/badge/Storage-Local-1f2937?style=flat-square)](#数据与隐私)
 
 [下载安装](#下载安装) · [核心特性](#核心特性) · [快速开始](#快速开始) · [兼容矩阵](#客户端兼容矩阵) · [数据与隐私](#数据与隐私) · [常见问题](#常见问题)
 
@@ -33,7 +33,7 @@
 **Session Bridge（会话同步）** 在本机建立统一的轻量索引库，把多个 AI 客户端的文字对话直接打通：
 - **随时切换工具**：在 Codex 聊到一半的任务，导入 Antigravity 或 Claude Code 后直接从侧栏继续。
 - **不中断既有习惯**：各客户端继续使用自己的原生目录与原生会话 ID，不绑架工作流。
-- **零额外 Token 消耗**：直接读写本地已保存的文字记录，不向模型 API 发送请求。
+- **统一续聊**：在 macOS 1.6.0 中，可在同一个窗口切换 Codex 和 Antigravity，直接发下一条消息。应用会自动带上相关历史。
 
 ---
 
@@ -66,8 +66,8 @@
       <p>当目标客户端正在占用原会话文件时，自动标记为「待同步」并在空闲后重试；若多端同时编辑或回退旧消息，保留各端记录并提示待处理，避免覆盖丢数据。</p>
     </td>
     <td width="50%" valign="top">
-      <h3>🔒 100% 本地优先</h3>
-      <p>所有会话数据、索引与映射关系全部留在本机磁盘，不上传云端、不依赖第三方中转服务器，也不产生任何额外的模型 API 调用费用。</p>
+      <h3>🔒 本机资料库</h3>
+      <p>会话记录、索引与映射保存在本机。归档和导入直接处理本地记录。在统一续聊窗口里发送消息时，所选 Agent 会收到当前问题和交接所需的历史。</p>
     </td>
   </tr>
 </table>
@@ -76,17 +76,17 @@
 
 ## 下载安装
 
-安装包已内置完整运行环境，开箱即用；需要同步的目标 AI 客户端请提前在本机安装。
+安装包内置应用的运行环境。请先安装需要连接的 AI 客户端。
 
-| 平台 | 最新版本 (`v1.5.0`) | 系统要求 | 安装方式 |
+| 平台 | 最新公开下载 | 系统要求 | 安装方式 |
 | :--- | :--- | :--- | :--- |
-| **macOS** | [**下载 macOS Universal DMG**](https://github.com/DesmondYh/session-bridge/releases/download/v1.5.0/SessionBridge-1.5.0-macOS-universal.dmg) | macOS 14.0+（Apple Silicon / Intel） | 打开 DMG，拖入「应用程序」 |
-| **Windows** | [**下载 Windows x64 Setup.exe**](https://github.com/DesmondYh/session-bridge/releases/download/v1.5.0/SessionBridge-1.5.0-Windows-x64-Setup.exe) | Windows 10 22H2 / Windows 11（x64） | 运行安装程序，从开始菜单启动 |
+| **macOS 1.6.0** | [**下载 macOS Universal DMG**](https://github.com/DesmondYh/session-bridge/releases/download/v1.6.0/SessionBridge-1.6.0-macOS-universal.dmg) | macOS 14.0+（Apple Silicon / Intel） | 打开 DMG，拖入「应用程序」 |
+| **Windows 1.5.0** | [**下载 Windows x64 Setup.exe**](https://github.com/DesmondYh/session-bridge/releases/download/v1.5.0/SessionBridge-1.5.0-Windows-x64-Setup.exe) | Windows 10 22H2 / Windows 11（x64） | 运行安装程序，从开始菜单启动 |
 
 > [!NOTE]
 > **预览版签名与校验说明**
 > - 可在 [GitHub Releases](https://github.com/DesmondYh/session-bridge/releases) 查看完整更新说明与 `SHA256SUMS.txt` 校验文件。
-> - `v1.5.0` 为公开预览版：macOS 应用使用临时签名（尚未经过 Apple 公证），Windows 安装包尚无发布者签名，首次打开时系统可能提示未知开发者（参见 [Apple 公证说明](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) 与 [Microsoft SmartScreen 说明](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)）。
+> - 两个平台目前均为公开预览版。macOS 使用临时签名且尚未经过 Apple 公证，Windows 安装包尚无发布者签名。首次打开时系统可能提示未知开发者。 [Apple 公证说明](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) · [Microsoft SmartScreen 说明](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)
 > - Windows 安装包建议在当前本机账户下安装，以便读写当前用户的客户端会话目录。
 
 ---
@@ -103,9 +103,9 @@ flowchart LR
 ```
 
 1. **刷新列表**：启动「会话同步」，自动载入本机已归档的会话记录。
-2. **全量补齐**：点击顶部 **「同步全部」**，补齐已安装和兼容的 Codex、Claude Code、Antigravity 和 DeepSeek Harness 本地会话。
-3. **按需迁移**：若只想迁移指定对话，在列表中勾选目标会话，选择目标客户端后点击 **「导入」**。
-4. **持续同步**：需要长期自动跟进新对话与追加问答时，打开左下角 **「后台双向同步」** 开关即可；关闭主窗口后同步仍会在后台继续。
+2. **全量补齐**。macOS 选顶部「更多操作 → 同步全部客户端」，Windows 点「同步全部」。
+3. **按需迁移**。macOS 可在会话详情导入单条会话，也可勾选多条后点「批量导入」。Windows 从「导入」选择来源和目标。
+4. **统一续聊**。macOS 选中一条 Codex 或 Antigravity 会话，点「统一续聊」，选择 Agent 后发送下一条消息。本机需要可用且已登录的 Codex 和 Antigravity CLI（`agy`）。
 
 ### 操作模式一览
 
@@ -116,6 +116,7 @@ flowchart LR
 | **后台双向同步** | 多工具并行开发、无缝切换 | 后台持续监听新增会话与新问答，各端保持各自原生会话 ID |
 | **重复导入** | 会话已导入过、需要补同步新内容 | 自动复用既有映射记录，保留后续消息而不产生重复条目 |
 | **ChatGPT 导入** | 迁移网页端历史对话 | 选择官方导出 ZIP 或 `conversations.json` 文件手动归档 |
+| **统一续聊（macOS）** | 在同一个会话里切换 Codex 和 Antigravity | 自动把交接所需的文字历史随下一条问题发送给所选 Agent |
 
 ---
 
@@ -140,7 +141,7 @@ flowchart LR
 
 ## 数据与隐私
 
-所有同步索引与会话关联均保存在本机，两套安装包分别适配 macOS 与 Windows，当前版本的同步发生在同一台电脑内部：
+资料库和会话关联保存在本机。使用统一续聊发消息时，应用通过所选 Agent 的已登录客户端发送当前问题和交接所需的历史。模型用量计入该账号。
 
 - **macOS 默认资料库**：`~/Library/Application Support/Agent Bridge Archive/library`（若此前已选定外置盘或其他目录，应用会自动沿用原位置）。
 - **Windows 默认资料库**：`%LOCALAPPDATA%\SessionBridge`。
@@ -159,7 +160,7 @@ flowchart LR
 <details>
 <summary><strong>macOS 提示“无法验证开发者”或应用已损坏怎么办？</strong></summary>
 
-由于 `v1.5.0` 为临时签名预览版、尚未公证，首次启动时可在「访达 → 应用程序」中右键点击「会话同步」选择「打开」，或在「系统设置 → 隐私与安全性」中点击「仍要打开」。
+macOS 预览版使用临时签名，尚未公证。若首次启动时 macOS 阻止打开，请在「系统设置 → 隐私与安全性」中查看此应用。
 
 </details>
 
@@ -180,7 +181,7 @@ macOS 可能会限制后台进程访问外置卷。若状态栏提示权限受�
 <details>
 <summary><strong>支持跨电脑（例如 macOS 与 Windows 之间）云同步吗？</strong></summary>
 
-当前 `v1.5.0` 专注于**同一台电脑内**多个 AI 客户端之间的本地会话同步，暂不包含跨设备云同步服务。
+当前版本的资料库和会话同步均在**同一台电脑内**运行。
 
 </details>
 
